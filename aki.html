@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows 11</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    width:100%;
+    height:100vh;
+}
+
+/* Fundo vídeo */
+.video-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.20);
+    z-index:-1;
+}
+
+/* Área desktop */
+.desktopIcons{
+    position:absolute;
+    top:15px;
+    left:15px;
+    display:grid;
+    grid-template-columns:repeat(2, 90px);
+    gap:18px;
+}
+
+/* Ícones estilo PC */
+.icon{
+    width:80px;
+    text-align:center;
+    color:#fff;
+    font-size:13px;
+    cursor:pointer;
+    padding:6px;
+    border-radius:10px;
+    transition:0.2s;
+}
+
+.icon:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.icon img{
+    width:52px;
+    height:52px;
+    object-fit:contain;
+    display:block;
+    margin:auto;
+}
+
+.icon span{
+    display:block;
+    margin-top:6px;
+    text-shadow:1px 1px 3px #000;
+}
+
+/* Barra */
+.taskbar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:95%;
+    height:58px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:16px 16px 0 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+.taskbar img{
+    width:34px;
+    height:34px;
+    object-fit:contain;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.taskbar img:hover{
+    transform:translateY(-4px);
+}
+
+/* Menus */
+.startmenu,
+.searchmenu,
+.widgetMenu,
+.fileMenu,
+.microsoftstore{
+    position:fixed;
+    bottom:70px;
+    left:50%;
+    transform:translateX(-50%);
+    display:none;
+}
+
+.startmenu img,
+.searchmenu img,
+.widgetMenu img,
+.fileMenu img,
+.microsoftstore img{
+    width:320px;
+    max-width:90vw;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop class="video-bg">
+    <source src="sal.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- Ícones -->
+<div class="desktopIcons">
+
+    <div class="icon">
+        <img src="recyclebinicon.png">
+        <span>Lixeira</span>
+    </div>
+
+    <!-- EDGE FUNCIONANDO -->
+    <div class="icon" onclick="abrirEdge()">
+        <img src="edgeicon.png">
+        <span>Edge</span>
+    </div>
+
+    <div class="icon">
+        <img src="thispc.png">
+        <span>Este PC</span>
+    </div>
+
+    <div class="icon">
+        <img src="vlc.png">
+        <span>VLC</span>
+    </div>
+
+</div>
+
+<!-- Barra -->
+<div class="taskbar">
+    <img id="startbutton" src="win.PNG">
+    <img id="searchbutton" src="searchIcon.PNG">
+    <img id="iconsbutton" src="icons.PNG">
+    <img id="widgetbutton" src="widgetsIcon.PNG">
+    <img id="fileExplorer" src="fileExplorerIcon.png">
+    <img id="storebutton" src="storeIcon.PNG">
+</div>
+
+<!-- Menus -->
+<div class="startmenu">
+    <img src="startmenu.PNG">
+</div>
+
+<div class="searchmenu">
+    <img src="search.jpg">
+</div>
+
+<div class="widgetMenu">
+    <img src="widgets.jpg">
+</div>
+
+<div class="fileMenu">
+    <img src="fileExplorer.png">
+</div>
+
+<div class="microsoftstore">
+    <img src="store.jpg">
+</div>
+
+<script>
+function fecharTudo(){
+    document.querySelector(".startmenu").style.display="none";
+    document.querySelector(".searchmenu").style.display="none";
+    document.querySelector(".widgetMenu").style.display="none";
+    document.querySelector(".fileMenu").style.display="none";
+    document.querySelector(".microsoftstore").style.display="none";
+}
+
+document.getElementById("startbutton").onclick=()=>{
+    fecharTudo();
+    document.querySelector(".startmenu").style.display="block";
+}
+
+document.getElementById("searchbutton").onclick=()=>{
+    fecharTudo();
+    document.querySelector(".searchmenu").style.display="block";
+}
+
+document.getElementById("widgetbutton").onclick=()=>{
+    fecharTudo();
+    document.querySelector(".widgetMenu").style.display="block";
+}
+
+document.getElementById("fileExplorer").onclick=()=>{
+    fecharTudo();
+    document.querySelector(".fileMenu").style.display="block";
+}
+
+document.getElementById("storebutton").onclick=()=>{
+    fecharTudo();
+    document.querySelector(".microsoftstore").style.display="block";
+}
+
+/* EDGE ABRINDO GOOGLE */
+function abrirEdge(){
+    window.open("https://www.google.com", "_blank");
+}
+</script>
+
+</body>
+</html>
